@@ -1,0 +1,49 @@
+
+<div class="recipe-container">
+    <div class="header">
+        <h1>Recipe Box</h1>
+
+        <!--växla mellan mock/live API-->
+        <div class="api-mode">
+            <span>API-läge: {{ usingMock? 'Mock': 'Live'}}</span>
+            <button (click) = "toggleApiMode()" class="toggle-btn">
+                Växla till {{ usingMock? 'Live API': 'Mock'}}
+            </button>
+        </div>
+    </div>
+
+    <!--Show error if there is -->
+    @if (error) {
+      <div class="error">{{ error }}
+        <button (click) ="loadRecipes()" class="retry-btn">Försök igen</button>
+      </div>
+    }
+
+    <!--Container för alla receptkort------>
+    <div class="recipe-grid">
+
+      <!--Enskilt receptkort-->
+      <div *ngFor="let recipe of recipes" class="recipe-card">
+        <img [src]="recipe.image" [alt]="recipe.title" class="recipe-image">
+        <div class="recipe-info">
+          <h3>{{ recipe.title }}</h3>
+          <p> {{ recipe.readyInMinutes }} minuter</p>
+          <p>{{ recipe.servings }} portioner</p>
+
+          <!--Actions = visa och spara recept-->
+          <div class="recipe-actions">
+            <a [href]="recipe.sourceUrl" target="_blank" class="btn">Visa recept</a>
+            <button (click)="saveAsFavorite(recipe)" class="btn favorite">
+              Spara favorit
+            </button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <!--tomt state: om ej recepts visas texten-->
+  <div *ngIf="!loading && recipes.length === 0 && !error" class="no-recipes"> 
+    Inga recept tillgängliga. 
+  </div> 
+
+</div>
